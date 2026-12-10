@@ -11,8 +11,8 @@ public record ModMetadata : IModMetadata
     public string ModGuid { get; init; } = "com.bakahashi.pityloot";
     public string Name { get; init; } = "PityLoot";
     public string Author { get; init; } = "Bakahashi";
-    public SemanticVersioning.Version Version { get; init; } = new("3.0.0");
-    public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.5");
+    public SemanticVersioning.Version Version { get; init; } = new("4.0.0");
+    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
     public string License { get; init; } = "MIT";
     public bool HasPrepatcher { get; init; }
 
@@ -23,7 +23,7 @@ public record ModMetadata : IModMetadata
 }
 
 /// <summary>
-/// Boot hook. There is nothing to install here — the loot rewriting rides SPT 4.1's own
+/// Boot hook. There is nothing to install here — the loot rewriting rides SPT's own
 /// <c>LazyLoad</c> transformer mechanism and the counters ride static routers, both of
 /// which register themselves. This just reports whether the mod is on and why.
 /// </summary>

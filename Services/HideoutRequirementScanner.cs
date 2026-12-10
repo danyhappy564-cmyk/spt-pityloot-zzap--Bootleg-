@@ -86,7 +86,7 @@ public class HideoutRequirementScanner(ISptLogger<HideoutRequirementScanner> log
 
         foreach (var area in areas)
         {
-            if (area.Type is null || area.Stages is null)
+            if (area.Stages is null)
             {
                 continue;
             }
@@ -161,7 +161,7 @@ public class HideoutRequirementScanner(ISptLogger<HideoutRequirementScanner> log
 
             if (canUpgrade)
             {
-                upgrades.Add(new HideoutUpgrade(area.Type.Value, currentLevel + 1, requiredItems));
+                upgrades.Add(new HideoutUpgrade(area.Type, currentLevel + 1, requiredItems));
             }
         }
 

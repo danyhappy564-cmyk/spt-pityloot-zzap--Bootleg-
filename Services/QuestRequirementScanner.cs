@@ -117,7 +117,7 @@ public class QuestRequirementScanner(ModConfig config, ISptLogger<QuestRequireme
                 {
                     if (config.Values.Debug)
                     {
-                        logger.Info($"[PityLoot] skipping key {key}; quest {quest.QuestName ?? questId} already asks for it");
+                        logger.Info($"[PityLoot] skipping key {key}; quest {questId} already asks for it");
                     }
 
                     continue;
@@ -134,8 +134,19 @@ public class QuestRequirementScanner(ModConfig config, ISptLogger<QuestRequireme
             }
         }
 
-        if (config.Values.IncludeGunsmith && config.Gunsmith.TryGetValue(questId!, out var parts))
+        if (config.Values.IncludeGunsmith)
         {
+            // gunsmith.json lists a full recommended build; the parts the quest itself insists on
+            // come from the quest, so new or changed assembly tasks are covered without an entry.
+            var parts = new HashSet<string>(config.Gunsmith.GetValueOrDefault(questId!) ?? [], StringComparer.OrdinalIgnoreCase);
+            foreach (var condition in finishConditions)
+            {
+                if (condition.ConditionType == "WeaponAssembly" && !completed.Contains(condition.Id.ToString()))
+                {
+                    parts.UnionWith(condition.ContainsItems ?? []);
+                }
+            }
+
             foreach (var part in parts)
             {
                 conditions.Add(new PityRequirement

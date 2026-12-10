@@ -15,7 +15,7 @@ namespace PityLoot.Services;
 /// table object from it on every change, because it had nowhere else to get pristine base
 /// probabilities from — apply a multiplier twice and the odds compound.</para>
 ///
-/// <para>SPT 4.1 makes that unnecessary. Location loot is exposed as
+/// <para>The C# server makes that unnecessary. Location loot is exposed as
 /// <c>LazyLoad&lt;T&gt;</c>, which deserializes from disk on demand and supports
 /// <c>AddTransformer</c>: a function run over the freshly-loaded value every time it is
 /// rebuilt. So the transformer registered here always starts from the pristine on-disk
