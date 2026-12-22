@@ -31,6 +31,8 @@
 
 현재 기준 **SPT 5.0**. 서버 전용입니다.
 
+SPT 4.1을 쓰시면 [이전 판(4.1)](https://github.com/danyhappy564-cmyk/spt-pityloot-zzap--Bootleg-/releases/tag/4.1)을 받으십시오. 소스는 [`4.1` 브랜치](https://github.com/danyhappy564-cmyk/spt-pityloot-zzap--Bootleg-/tree/refs/heads/4.1)에 있습니다.
+
 ## 뭐 하는 모드냐
 
 하드코어하게 플레이하는데 퀘스트/하이드아웃에 필요한 아이템이 안 나와서 지치는 경우,

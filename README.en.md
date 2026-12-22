@@ -31,6 +31,8 @@ The full changelog (2 entries) is in the [`changelog/`](changelog/) folder, 10 p
 
 Current baseline: **SPT 5.0**. Server only.
 
+On SPT 4.1, use the [previous release (4.1)](https://github.com/danyhappy564-cmyk/spt-pityloot-zzap--Bootleg-/releases/tag/4.1). Its source is on the [`4.1` branch](https://github.com/danyhappy564-cmyk/spt-pityloot-zzap--Bootleg-/tree/refs/heads/4.1).
+
 ## What this mod does
 
 For hardcore players tired of never finding quest/hideout items,
